@@ -1,0 +1,41 @@
+{
+    "name": "darwin-mem-stat",
+    "version": "1.0.0",
+    "description": "Darwin memory usage utility (MAS-safe)",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "binary": {
+        "module_name": "darwin-mem-stat",
+        "module_path": "./src",
+        "host": "https://github.com/your-username/darwin-mem-stat/releases/download/",
+        "remote_path": "v{version}"
+    },
+    "scripts": {
+        "build": "tsup src/index.ts --format cjs,esm --dts",
+        "build:native": "cd src/native && npx node-gyp configure build && cp build/Release/darwin-mem-stat.node ../",
+        "build:all": "npm run build:native && npm run build",
+        "test": "ts-node test/demo.ts",
+        "test:native": "ts-node test/native-test.ts",
+        "test:all": "npm run test && npm run test:native",
+        "prepare": "npm run build:all"
+    },
+    "keywords": [
+        "memory",
+        "system",
+        "macos",
+        "mas",
+        "monitor"
+    ],
+    "author": "Cainier",
+    "license": "MIT",
+    "dependencies": {
+        "node-gyp-build": "^4.8.0",
+        "node-addon-api": "^7.0.0"
+    },
+    "devDependencies": {
+        "tsup": "^8.0.0",
+        "typescript": "^5.4.0",
+        "ts-node": "^10.9.2",
+        "node-gyp": "^10.0.1"
+    }
+}
