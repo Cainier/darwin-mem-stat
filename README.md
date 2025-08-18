@@ -1,4 +1,4 @@
-# darwinMemStat
+# darwin-mem-stat
 
 一个用于获取 macOS Darwin 系统内存使用情况的 Node.js 模块，支持 MAS (Mac App Store) 安全。
 
@@ -13,7 +13,7 @@
 ## 安装
 
 ```bash
-npm install darwinMemStat
+npm install darwin-mem-stat
 ```
 
 ## 使用方法
@@ -21,7 +21,7 @@ npm install darwinMemStat
 ### 基本使用
 
 ```typescript
-import { getSystemMemoryUsage } from 'darwinMemStat';
+import { getSystemMemoryUsage } from 'darwin-mem-stat';
 
 const memoryInfo = getSystemMemoryUsage();
 console.log(memoryInfo);
@@ -37,7 +37,7 @@ console.log(memoryInfo);
 ### 格式化显示
 
 ```typescript
-import { getSystemMemoryUsage } from 'darwinMemStat';
+import { getSystemMemoryUsage } from 'darwin-mem-stat';
 
 function formatBytes(bytes: number): string {
     const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -56,7 +56,7 @@ console.log(`内存使用率: ${(memoryInfo.usedPercent * 100).toFixed(2)}%`);
 ### 实时监控
 
 ```typescript
-import { getSystemMemoryUsage } from 'darwinMemStat';
+import { getSystemMemoryUsage } from 'darwin-mem-stat';
 
 // 监控内存变化
 const interval = setInterval(() => {
